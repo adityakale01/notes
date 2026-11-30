@@ -713,3 +713,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+------------------------------------------------------------
+tesseract.js, tesseract.js-core and @tesseract.js-data/eng (OCR: reading scanned pages)
+https://github.com/naptha/tesseract.js — Apache License 2.0
+Tesseract OCR engine and trained data — https://github.com/tesseract-ocr — Apache License 2.0

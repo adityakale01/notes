@@ -1,7 +1,7 @@
 // Generated at build time. Keeps the app working offline.
-const VERSION = '4523d379849e'
+const VERSION = '642b42791ff4'
 const CACHE = 'notes-' + VERSION
-const FILES = ["./","./apple-touch-icon.png","./assets/export-DvmQGrUD.js","./assets/index-8bShIONJ.js","./assets/index-CKHeYAaM.js","./assets/index-HMg1EcC0.css","./assets/index-zf8a3el2.js","./assets/pdf-gh-BrLFn.js","./assets/pdf.worker.min-DgRcL-GR.js","./assets/pdf.worker.min-yatZIOMy.mjs","./assets/web-BInKKIA3.js","./assets/web-BLdC-Yrx.js","./favicon-32.png","./icon-192.png","./icon-512.png","./licenses.txt","./manifest.webmanifest"]
+const FILES = ["./","./apple-touch-icon.png","./assets/export-agBhODxL.js","./assets/index-4CKUX3S9.js","./assets/index-C6hubwef.js","./assets/index-C6xHUsg2.js","./assets/index-CHWSN6kv.js","./assets/index-DWnsgLXD.css","./assets/pdf-gh-BrLFn.js","./assets/pdf.worker.min-DgRcL-GR.js","./assets/pdf.worker.min-yatZIOMy.mjs","./assets/web-Dx0Uk_fQ.js","./assets/web-P6-PiTY7.js","./favicon-32.png","./icon-192.png","./icon-512.png","./licenses.txt","./manifest.webmanifest"]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -27,6 +27,15 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     // Always open instantly from the saved copy; updates arrive through a new service worker.
     event.respondWith(caches.open(CACHE).then((c) => c.match('./', { ignoreVary: true })).then((hit) => hit || fetch(req)))
+    return
+  }
+  // OCR engine files: kept in their own cache (not replaced on updates), fetched the first time.
+  if (new URL(req.url).pathname.includes('/ocr/')) {
+    event.respondWith(
+      caches.open('ossera-ocr').then((c) =>
+        c.match(req, { ignoreVary: true }).then((hit) => hit || fetch(req).then((res) => (res.ok && c.put(req, res.clone()), res))),
+      ),
+    )
     return
   }
   // ignoreVary: some servers mark files as varying by headers the browser sends, which would hide the saved copy.
