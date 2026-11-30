@@ -1,7 +1,7 @@
 // Generated at build time. Keeps the app working offline.
-const VERSION = '642b42791ff4'
+const VERSION = '740941bb6203'
 const CACHE = 'notes-' + VERSION
-const FILES = ["./","./apple-touch-icon.png","./assets/export-agBhODxL.js","./assets/index-4CKUX3S9.js","./assets/index-C6hubwef.js","./assets/index-C6xHUsg2.js","./assets/index-CHWSN6kv.js","./assets/index-DWnsgLXD.css","./assets/pdf-gh-BrLFn.js","./assets/pdf.worker.min-DgRcL-GR.js","./assets/pdf.worker.min-yatZIOMy.mjs","./assets/web-Dx0Uk_fQ.js","./assets/web-P6-PiTY7.js","./favicon-32.png","./icon-192.png","./icon-512.png","./licenses.txt","./manifest.webmanifest"]
+const FILES = ["./","./apple-touch-icon.png","./assets/export-CuN1G3go.js","./assets/index-BKAw8mbd.js","./assets/index-BeD2I2yt.js","./assets/index-BifR5Z8C.js","./assets/index-C6xHUsg2.js","./assets/index-Cp6YWNv-.css","./assets/pdf-gh-BrLFn.js","./assets/pdf.worker.min-DgRcL-GR.js","./assets/pdf.worker.min-yatZIOMy.mjs","./assets/web-C9DjbgOR.js","./assets/web-_x5Ayv_R.js","./favicon-32.png","./icon-192.png","./icon-512.png","./licenses.txt","./manifest.webmanifest"]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
